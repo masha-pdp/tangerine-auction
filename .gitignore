@@ -1,0 +1,7 @@
+bin/
+obj/
+logs/
+*.db
+*.sqlite
+appsettings.Development.json
+.DS_Store

@@ -1,0 +1,24 @@
+@model TangerineAuction.Models.Entities.TangerineLot
+
+<h2>Сделать ставку</h2>
+
+<div>
+    <p><b>Мандаринка:</b> @Model.Title</p>
+    <p><b>Текущая цена:</b> @Model.CurrentPrice</p>
+</div>
+
+<form asp-controller="Lots" asp-action="CreateBid" method="post">
+    <div asp-validation-summary="All" style="color:red"></div>
+    <input type="hidden" name="TangerineLotId" value="@Model.Id" />
+
+    <div>
+        <label>Ваша ставка:</label>
+        <input type="number" name="Amount" />
+    </div>
+
+    <button type="submit"
+            class="btn btn-lg mt-3"
+            style="background-color: orange; color: white;">
+        ОТПРАВИТЬ СТАВКУ
+    </button>
+</form>

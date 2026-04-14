@@ -1,0 +1,39 @@
+@model List<TangerineAuction.Models.Entities.TangerineLot>
+
+<h2>Lots</h2>
+@if (User.Identity == null || !User.Identity.IsAuthenticated)
+{
+    <p>Войдите, чтобы сделать ставку</p>
+}
+@if (!Model.Any())
+{
+    <p>No lots available</p>
+}
+else
+{
+    @foreach (var lot in Model)
+    {
+        <div>
+            <p><b>Id:</b> @lot.Id</p>
+            <p><b>Title:</b> @lot.Title</p>
+            <p><b>Price:</b> @lot.CurrentPrice</p>
+        </div>
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <a asp-controller="Lots"
+            asp-action="CreateBid"
+            asp-route-id="@lot.Id"
+            class="btn btn-lg mt-3"
+            style="background-color: orange; color: white;">
+            СДЕЛАТЬ СТАВКУ
+</a>
+        }
+        <hr />
+    }
+}
+
+<script>
+    setInterval(function() {
+        location.reload();
+    }, 5000);
+</script>
